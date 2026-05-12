@@ -1,0 +1,1 @@
+# P-MSDiff-Parallel-Multi-Scale-Diffusion-for-Remote-Sensing-Image-Segmentation
