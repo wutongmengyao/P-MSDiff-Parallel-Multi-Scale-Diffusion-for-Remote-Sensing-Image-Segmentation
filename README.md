@@ -121,17 +121,7 @@ bash scripts/evaluate.sh uavid output/checkpoints/RUN/CHECKPOINT.pt data
 Training writes checkpoints to `output/checkpoints/` and TensorBoard logs to
 `output/logs/`. Inspect the latter with `tensorboard --logdir output/logs`.
 
-## Paper-reported results
 
-| Dataset | Metric | P-MSDiff |
-| --- | --- | ---: |
-| Vaihingen Buildings | mIoU | 93.90 |
-| Vaihingen Buildings | F1 | 98.93 |
-| UAVid test | mIoU | 68.70 |
-
-UAVid per-class IoU is Building 87.0, Road 81.0, Tree 79.4, Low Vegetation
-62.9, Moving Car 73.8, Static Car 62.9, Human 31.9, and Clutter 67.3. The
-machine-readable table is in [`results/paper_results.csv`](results/paper_results.csv).
 
 ## Implementation provenance
 
@@ -141,16 +131,4 @@ repository at commit `183696b2d26f245a35a019980fca9adc20f0f4ef`.
 P-MSDiff adds the paper's CBLA, parallel half-scale branch, composite loss,
 and experiment settings. See the source comments for the equation mapping.
 
-## Citation
 
-```bibtex
-@misc{zhang2024pmsdiff,
-  title         = {P-MSDiff: Parallel Multi-Scale Diffusion for Remote Sensing Image Segmentation},
-  author        = {Zhang, Qi and Geng, Guohua and Yan, Longquan and Zhou, Pengbo and Li, Zhaodi and Li, Kang and Liu, Qinglin},
-  year          = {2024},
-  eprint        = {2405.20443},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  doi           = {10.48550/arXiv.2405.20443}
-}
-```
