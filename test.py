@@ -7,6 +7,7 @@
 ################################### Import ###################################
 import argparse
 import logging
+import os
 import torch
 
 from torch.utils.data import DataLoader
@@ -55,6 +56,8 @@ def make_parser():
     # Dataset
     parser.add_argument("--dataset", metavar='DS', type=str, action="store", default="uavid",
                         help="Dataset to be used", dest="dataset_selection")
+    parser.add_argument("--data_root", type=str, default="data",
+                        help="Directory containing UAVid/ and Vaihingen_buildings/")
     # Checkpoint
     parser.add_argument("--load_checkpoint", metavar='FILE', type=str, action="store", default=TrainerConfig.load_checkpoint,
                         help="Load checkpoint from a .pt file", dest="load_checkpoint")
@@ -122,14 +125,14 @@ def main():
 
     # define dataset
     if ARGS.dataset_selection == "cityscapes":
-        test_dataset = CityscapesLoader(root='../data/cityscapes/', split='test', is_transform=True)
+        test_dataset = CityscapesLoader(root=os.path.join(ARGS.data_root, 'cityscapes'), split='test', is_transform=True)
     elif ARGS.dataset_selection == "pascal":
-        test_dataset = PascalVOCLoader(root='../data/VOC2012/', split='test', is_transform=True)
+        test_dataset = PascalVOCLoader(root=os.path.join(ARGS.data_root, 'VOC2012'), split='test', is_transform=True)
     elif ARGS.dataset_selection == "vaihingen":
         # Dataset can be downloaded from https://drive.google.com/open?id=1nenpWH4BdplSiHdfXs0oYfiA5qL42plB
-        test_dataset = VaihingenBuildingsLoader(root='../data/Vaihingen_buildings/', split='test', is_transform=True)
+        test_dataset = VaihingenBuildingsLoader(root=os.path.join(ARGS.data_root, 'Vaihingen_buildings'), split='test', is_transform=True)
     elif ARGS.dataset_selection == "uavid":
-        test_dataset = UAVidLoader(root='../data/UAVid/', split='val', is_transform=True)
+        test_dataset = UAVidLoader(root=os.path.join(ARGS.data_root, 'UAVid'), split='val', is_transform=True)
 
     # define dataset loader
     test_dataloader = DataLoader(test_dataset, batch_size=ARGS.batch_size, shuffle=False, num_workers=ARGS.n_workers)
@@ -147,7 +150,7 @@ def main():
     # load checkpoint if specified
     checkpoint = None
     if ARGS.load_checkpoint is not None:
-        checkpoint = torch.load(ARGS.load_checkpoint)
+        checkpoint = torch.load(ARGS.load_checkpoint, map_location='cpu')
         model.load_state_dict(checkpoint['model_state_dict'])
 
     # use GPU if available
@@ -158,7 +161,9 @@ def main():
     logging.info("Using device: {}".format(device))
 
     # evaluate
-    evaluator = Evaluator(model, network_config, device, test_data_loader=test_dataloader)
+    evaluator = Evaluator(model, network_config, device,
+                          dataset_selection=ARGS.dataset_selection,
+                          test_data_loader=test_dataloader)
     evaluator.test(ensemble=ARGS.ensemble)
 
     

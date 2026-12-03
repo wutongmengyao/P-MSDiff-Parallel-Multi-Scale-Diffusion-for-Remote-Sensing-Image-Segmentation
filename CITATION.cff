@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "P-MSDiff: Parallel Multi-Scale Diffusion for Remote Sensing Image Segmentation"
+type: software
+license: BSD-3-Clause
+authors:
+  - family-names: Zhang
+    given-names: Qi
+    affiliation: "School of Information Science and Technology, Northwest University"
+  - family-names: Geng
+    given-names: Guohua
+    affiliation: "School of Information Science and Technology, Northwest University"
+  - family-names: Yan
+    given-names: Longquan
+    affiliation: "School of Information Science and Technology, Northwest University"
+  - family-names: Zhou
+    given-names: Pengbo
+    affiliation: "School of Art and Media, Beijing Normal University"
+  - family-names: Li
+    given-names: Zhaodi
+    affiliation: "School of Management, Nanjing Police University"
+  - family-names: Li
+    given-names: Kang
+    affiliation: "School of Information Science and Technology, Northwest University"
+  - family-names: Liu
+    given-names: Qinglin
+    affiliation: "School of Information Science and Technology, Northwest University"
+identifiers:
+  - type: doi
+    value: 10.48550/arXiv.2405.20443
+    description: arXiv manuscript
+repository-code: "https://github.com/wutongmengyao/P-MSDiff-Parallel-Multi-Scale-Diffusion-for-Remote-Sensing-Image-Segmentation"
+

@@ -7,6 +7,7 @@
 ################################### Import ###################################
 import argparse
 import logging
+import os
 import torch
 
 from torch.utils.data import DataLoader
@@ -69,6 +70,8 @@ def make_parser():
     # Dataset
     parser.add_argument("--dataset", metavar='DS', type=str, action="store", default=TrainerConfig.dataset_selection,
                         help="Dataset to be used", dest="dataset_selection")
+    parser.add_argument("--data_root", type=str, default="data",
+                        help="Directory containing UAVid/ and Vaihingen_buildings/")
     # Checkpoint
     parser.add_argument("--load_checkpoint", metavar='FILE', type=str, action="store", default=TrainerConfig.load_checkpoint,
                         help="Load checkpoint from a .pt file", dest="load_checkpoint")
@@ -138,17 +141,17 @@ def main():
 
     # define dataset
     if ARGS.dataset_selection == "cityscapes":
-        train_dataset = CityscapesLoader(root='../data/cityscapes/', split='train', is_transform=True)
-        val_dataset = CityscapesLoader(root='../data/cityscapes/', split='val', is_transform=True)
+        train_dataset = CityscapesLoader(root=os.path.join(ARGS.data_root, 'cityscapes'), split='train', is_transform=True)
+        val_dataset = CityscapesLoader(root=os.path.join(ARGS.data_root, 'cityscapes'), split='val', is_transform=True)
     elif ARGS.dataset_selection == "pascal":
-        train_dataset = PascalVOCLoader(root='../data/VOC2012/', split='train', is_transform=True, img_size=512)
-        val_dataset = PascalVOCLoader(root='../data/VOC2012/', split='val', is_transform=True, img_size=512)
+        train_dataset = PascalVOCLoader(root=os.path.join(ARGS.data_root, 'VOC2012'), split='train', is_transform=True, img_size=512)
+        val_dataset = PascalVOCLoader(root=os.path.join(ARGS.data_root, 'VOC2012'), split='val', is_transform=True, img_size=512)
     elif ARGS.dataset_selection == "vaihingen":
-        train_dataset = VaihingenBuildingsLoader(root='../data/Vaihingen_buildings/', split='train', is_transform=True)
-        val_dataset = VaihingenBuildingsLoader(root='../data/Vaihingen_buildings/', split='val', is_transform=True)
+        train_dataset = VaihingenBuildingsLoader(root=os.path.join(ARGS.data_root, 'Vaihingen_buildings'), split='train', is_transform=True)
+        val_dataset = VaihingenBuildingsLoader(root=os.path.join(ARGS.data_root, 'Vaihingen_buildings'), split='val', is_transform=True)
     elif ARGS.dataset_selection == "uavid":
-        train_dataset = UAVidLoader(root='../data/UAVid/', split='train', is_transform=True)
-        val_dataset = UAVidLoader(root='../data/UAVid/', split='val', is_transform=True)
+        train_dataset = UAVidLoader(root=os.path.join(ARGS.data_root, 'UAVid'), split='train', is_transform=True)
+        val_dataset = UAVidLoader(root=os.path.join(ARGS.data_root, 'UAVid'), split='val', is_transform=True)
 
     assert ARGS.dataset_selection in ["cityscapes", "pascal", "vaihingen", "uavid"], "Supported datasets are: cityscapes, pascal, vaihingen, uavid"
 
@@ -169,7 +172,7 @@ def main():
     # load checkpoint if specified
     checkpoint = None
     if ARGS.load_checkpoint is not None:
-        checkpoint = torch.load(ARGS.load_checkpoint)
+        checkpoint = torch.load(ARGS.load_checkpoint, map_location='cpu')
         model.load_state_dict(checkpoint['model_state_dict'])
 
     # use GPU if available
