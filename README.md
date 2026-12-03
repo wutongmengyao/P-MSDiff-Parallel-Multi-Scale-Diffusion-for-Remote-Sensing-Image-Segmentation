@@ -3,22 +3,6 @@
 Official reproducibility repository for the manuscript **“P-MSDiff: Parallel
 Multi-Scale Diffusion for Remote Sensing Image Segmentation.”**
 
-- **Manuscript ID:** arXiv:2405.20443 (version 2, 24 July 2024)
-- **Paper:** [arXiv abstract](https://arxiv.org/abs/2405.20443) · [PDF](https://arxiv.org/pdf/2405.20443)
-- **License:** BSD 3-Clause; see [`LICENSE`](LICENSE)
-
-## Authors and affiliations
-
-1. Qi Zhang — School of Information Science and Technology, Northwest University, Xi'an, China
-2. Guohua Geng — School of Information Science and Technology, Northwest University, Xi'an, China (corresponding author)
-3. Longquan Yan — School of Information Science and Technology, Northwest University, Xi'an, China
-4. Pengbo Zhou — School of Art and Media, Beijing Normal University, Beijing, China
-5. Zhaodi Li — School of Management, Nanjing Police University, Nanjing, China
-6. Kang Li — School of Information Science and Technology, Northwest University, Xi'an, China
-7. Qinglin Liu — School of Information Science and Technology, Northwest University, Xi'an, China
-
-The public manuscript does not provide a separate journal submission number;
-`arXiv:2405.20443` is therefore the public manuscript identifier used here.
 
 ## What is included
 
